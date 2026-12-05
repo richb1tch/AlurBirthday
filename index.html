@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Happy Birthday, Alu!</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Strict 90-degree overhead wooden tabletop viewport -->
+  <main id="tabletop" class="tabletop" aria-label="Birthday gift box viewed from directly above">
+
+    <!-- Ambient top-down sparkles & confetti overlay (only active during/after open) -->
+    <div id="ambient-fx" class="ambient-fx" aria-hidden="true"></div>
+
+    <!-- Centered top-down rectangular gift box stage (168:120 logical ratio) -->
+    <section id="box-stage" class="box-stage is-closed" aria-live="polite">
+
+      <!-- LAYER 1: Open Box Base (always underneath; revealed when lid leaves screen) -->
+      <img
+        id="open-box-base"
+        class="box-layer box-base"
+        src="assets/boxes/open-gift-box.png"
+        alt="Open red and gold birthday gift box filled with golden shredded paper"
+        draggable="false"
+      />
+
+      <!-- LAYER 2: Independent Physical Gift Layers nestled inside the box -->
+      <div id="gifts-layer" class="gifts-layer" aria-label="Gifts inside the box">
+        <!-- Decorative shredded paper wisps & folded note accents layered under/between gifts -->
+        <img class="decor-wisp wisp-1" src="assets/elements/01-golden-shredded-paper.png" alt="" aria-hidden="true" draggable="false" />
+        <img class="decor-wisp wisp-2" src="assets/elements/01-golden-shredded-paper.png" alt="" aria-hidden="true" draggable="false" />
+        <img class="decor-wisp wisp-confetti" src="assets/elements/03-colourful-confetti.png" alt="" aria-hidden="true" draggable="false" />
+
+        <!-- 12 independent clickable gift objects with natural rotations and overlaps -->
+        <button class="gift-item" data-gift="photo-album" style="--gx: 15%; --gy: 18%; --gw: 20%; --rot: -10deg; --z: 2;" aria-label="Open Photo Album">
+          <img src="assets/gifts/02-photo-album.png" alt="Small photo album" draggable="false" />
+        </button>
+
+        <button class="gift-item" data-gift="flower-bouquet" style="--gx: 63%; --gy: 16%; --gw: 22%; --rot: 22deg; --z: 3;" aria-label="Open Flower Bouquet">
+          <img src="assets/gifts/09-flower-bouquet.png" alt="Small bouquet of flowers" draggable="false" />
+        </button>
+
+        <button class="gift-item" data-gift="retro-tv" style="--gx: 38%; --gy: 17%; --gw: 21%; --rot: -5deg; --z: 4;" aria-label="Open Mini Retro Television">
+          <img src="assets/gifts/05-retro-tv.png" alt="Mini retro television" draggable="false" />
+        </button>
+
+        <button class="gift-item" data-gift="notes-jar" style="--gx: 16%; --gy: 48%; --gw: 21%; --rot: -14deg; --z: 5;" aria-label="Open Jar of Little Notes">
+          <img src="assets/gifts/04-notes-jar.png" alt="Glass jar filled with tiny colourful folded notes" draggable="false" />
+        </button>
+
+        <button class="gift-item" data-gift="mystery-present" style="--gx: 66%; --gy: 43%; --gw: 19%; --rot: 13deg; --z: 6;" aria-label="Open Wrapped Mystery Present">
+          <img src="assets/gifts/12-mystery-present.png" alt="Wrapped mystery present" draggable="false" />
+        </button>
+
+        <button class="gift-item" data-gift="birthday-cake" style="--gx: 38%; --gy: 41%; --gw: 22%; --rot: 4deg; --z: 7;" aria-label="Open Birthday Cake">
+          <img src="assets/gifts/06-birthday-cake.png" alt="Decorated birthday cake with candles" draggable="false" />
+        </button>
+
+        <button class="gift-item" data-gift="cassette-tape" style="--gx: 17%; --gy: 65%; --gw: 21%; --rot: 8deg; --z: 8;" aria-label="Open Red Cassette Tape">
+          <img src="assets/gifts/01-cassette-tape.png" alt="Red cassette tape" draggable="false" />
+        </button>
+
+        <button class="gift-item" data-gift="plush-penguins" style="--gx: 40%; --gy: 63%; --gw: 24%; --rot: -5deg; --z: 9;" aria-label="Open Blue and Pink Plush Penguins">
+          <img src="assets/gifts/08-plush-penguins.png" alt="Pair of blue and pink plush penguins" draggable="false" />
+        </button>
+
+        <button class="gift-item" data-gift="heart-envelope" style="--gx: 60%; --gy: 64%; --gw: 20%; --rot: -12deg; --z: 10;" aria-label="Open Sealed Heart Letter">
+          <img src="assets/gifts/03-heart-envelope.png" alt="Sealed cream envelope with a red heart" draggable="false" />
+        </button>
+
+        <button class="gift-item" data-gift="game-cartridge" style="--gx: 28%; --gy: 33%; --gw: 16%; --rot: 16deg; --z: 11;" aria-label="Open Game Cartridge">
+          <img src="assets/gifts/07-game-cartridge.png" alt="Tiny game cartridge" draggable="false" />
+        </button>
+
+        <button class="gift-item" data-gift="jewellery-box" style="--gx: 55%; --gy: 30%; --gw: 18%; --rot: -8deg; --z: 12;" aria-label="Open Little Jewellery Box">
+          <img src="assets/gifts/10-jewellery-box.png" alt="Little jewellery box" draggable="false" />
+        </button>
+
+        <button class="gift-item" data-gift="star-keepsake" style="--gx: 73%; --gy: 60%; --gw: 14%; --rot: 18deg; --z: 13;" aria-label="Open Star Keepsake">
+          <img src="assets/gifts/11-star-keepsake.png" alt="Tiny star-shaped keepsake" draggable="false" />
+        </button>
+      </div>
+
+      <!-- LAYER 3: Closed Lid + Detachable Ribbon & Bow (completely removed from DOM/display once opened!) -->
+      <div id="lid-assembly" class="lid-assembly">
+        <button id="open-box-trigger" class="open-box-trigger" aria-label="Open Alu's birthday gift box">
+          <img
+            id="closed-lid-img"
+            class="box-layer lid-img"
+            src="assets/boxes/closed-box-lid.png"
+            alt="Closed red and gold birthday gift box lid"
+            draggable="false"
+          />
+          <img
+            id="ribbon-bands-img"
+            class="box-layer ribbon-bands-img"
+            src="assets/boxes/ribbon-bands.png"
+            alt=""
+            aria-hidden="true"
+            draggable="false"
+          />
+          <img
+            id="ribbon-bow-img"
+            class="ribbon-bow-img"
+            src="assets/boxes/ribbon-bow.png"
+            alt="Decorative red and gold bow"
+            draggable="false"
+          />
+          <span id="closed-prompt" class="closed-prompt">Tap bow to open</span>
+        </button>
+      </div>
+
+    </section>
+
+    <!-- Subtle tabletop corner controls (only sound mute & re-wrap replay) -->
+    <div class="table-controls">
+      <button id="sound-toggle" class="pixel-chip" type="button" aria-pressed="true" title="Toggle 16-bit sound">Sound: On</button>
+      <button id="rewrap-btn" class="pixel-chip hidden" type="button" title="Re-wrap and replay opening">Re-wrap Box</button>
+    </div>
+
+    <!-- Lifted Gift Experience Overlay (fixed 90-degree overhead camera feel) -->
+    <div id="experience-backdrop" class="experience-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="exp-title">
+      <div class="experience-card">
+        <div class="exp-header">
+          <div class="exp-gift-badge">
+            <img id="exp-gift-icon" src="" alt="" draggable="false" />
+          </div>
+          <div class="exp-title-wrap">
+            <h2 id="exp-title" class="exp-title"></h2>
+            <p id="exp-subtitle" class="exp-subtitle"></p>
+          </div>
+          <button id="exp-close" class="pixel-btn pixel-btn-close" type="button" aria-label="Put gift back in box">Put Back</button>
+        </div>
+        <div id="exp-body" class="exp-body"></div>
+      </div>
+    </div>
+
+  </main>
+
+  <script src="assets/ourpictures/manifest.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
